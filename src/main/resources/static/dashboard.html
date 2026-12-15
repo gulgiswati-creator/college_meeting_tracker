@@ -1,0 +1,20 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Dashboard | College Meeting Tracker</title><link rel="stylesheet" href="/css/style.css"></head>
+<body><div class="app-layout">
+<aside class="sidebar"><a class="brand" href="/dashboard.html"><span class="brand-mark">CM</span><span>MEETING<br><b>TRACKER</b></span></a>
+<div class="side-label">WORKSPACE</div><a class="nav-link active" href="/dashboard.html">▦ <span>Dashboard</span></a><a class="nav-link" href="/meetings.html">▣ <span>Meetings</span></a><a class="nav-link" href="/minutes.html">✎ <span>Minutes & attendance</span></a><a class="nav-link" href="/actions.html">✓ <span>Action tracking</span></a><a class="nav-link" href="/reports.html">▤ <span>ATR reports</span></a><a class="nav-link" href="/users.html">♙ <span>Users</span></a>
+<div class="sidebar-bottom"><div class="help-card"><b>Stay on track</b><p>Every decision deserves a follow-up.</p></div><button id="logoutBtn" class="logout">↪ Sign out</button></div></aside>
+<main class="main-content"><header class="topbar"><div><div class="eyebrow">OVERVIEW</div><h1>Dashboard</h1></div><div class="profile"><div class="avatar" id="avatar">U</div><div><b id="userName">User</b><small id="userRole">Role</small></div></div></header>
+<section class="welcome-banner"><div><div class="eyebrow light">COLLEGE OPERATIONS</div><h2>Good work starts with<br>great follow-through.</h2><p>Manage your meetings and turn every decision into action.</p></div><div class="banner-art">✦</div></section>
+<section class="stat-grid">
+<div class="stat-card"><span class="stat-icon blue">▣</span><p>Total meetings</p><h2 id="statMeetings">0</h2><small>Recorded meetings</small></div>
+<div class="stat-card"><span class="stat-icon green">✓</span><p>Completed actions</p><h2 id="statCompleted">0</h2><small>Successfully completed</small></div>
+<div class="stat-card"><span class="stat-icon amber">◷</span><p>In progress</p><h2 id="statProgress">0</h2><small>Currently being worked on</small></div>
+<div class="stat-card"><span class="stat-icon red">!</span><p>Overdue actions</p><h2 id="statOverdue">0</h2><small>Need attention</small></div>
+</section>
+<section class="content-grid"><div class="panel"><div class="panel-head"><div><h3>Meeting categories</h3><p class="muted">Your college's monthly meeting structure</p></div></div>
+<div class="category-row"><div class="category-icon violet">♧</div><div><b>Principal + HOD + Security</b><small>Administration & campus security</small></div><span class="tag purple">Monthly</span></div>
+<div class="category-row"><div class="category-icon blue">▤</div><div><b>HOD + Faculty</b><small>Department and academic review</small></div><span class="tag blue-tag">Monthly</span></div>
+<div class="category-row"><div class="category-icon green">♙</div><div><b>HOD + Principal</b><small>Department performance review</small></div><span class="tag green-tag">Monthly</span></div>
+</div><div class="panel"><div class="panel-head"><div><h3>Action summary</h3><p class="muted">Current action-item distribution</p></div></div><div class="summary-number" id="actionTotal">0 <small>total actions</small></div><div class="progress-line"><span id="completedBar"></span></div><div class="legend"><span>● Completed</span><span>● In progress</span><span>● Pending</span></div><a class="text-link" href="/actions.html">View all actions →</a></div></section>
+<section class="panel"><div class="panel-head"><div><h3>Quick actions</h3><p class="muted">Common tasks in your workspace</p></div></div><div class="quick-grid"><a href="/meetings.html" class="quick-card"><span>＋</span><b>Create a meeting</b><small>Schedule a new college meeting</small></a><a href="/actions.html" class="quick-card"><span>✓</span><b>Track action items</b><small>Update tasks and progress</small></a><a href="/reports.html" class="quick-card"><span>▤</span><b>Generate ATR</b><small>Review and print reports</small></a></div></section>
+<footer>College Meeting Tracker <span>Built for better coordination</span></footer></main></div><script src="/js/app.js"></script></body></html>

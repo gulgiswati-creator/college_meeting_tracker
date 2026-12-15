@@ -1,0 +1,344 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Action Tracking</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+
+<div class="app-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <a class="brand" href="/dashboard.html">
+            <span class="brand-mark">CM</span>
+            <span>MEETING<br><b>TRACKER</b></span>
+        </a>
+
+        <div class="side-label">WORKSPACE</div>
+
+        <a class="nav-link" href="/dashboard.html">
+            ▦ <span>Dashboard</span>
+        </a>
+
+        <a class="nav-link" href="/meetings.html">
+            ▣ <span>Meetings</span>
+        </a>
+
+        <a class="nav-link active" href="/actions.html">
+            ✓ <span>Action Tracking</span>
+        </a>
+
+        <a class="nav-link" href="/reports.html">
+            ▤ <span>ATR Reports</span>
+        </a>
+
+        <a class="nav-link" href="/users.html">
+            ♙ <span>Users</span>
+        </a>
+
+        <div class="sidebar-bottom">
+            <button id="logoutBtn" class="logout">
+                ↪ Sign out
+            </button>
+        </div>
+
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <header class="topbar">
+
+            <div>
+                <div class="eyebrow">FOLLOW-UP WORKSPACE</div>
+                <h1>Action Tracking</h1>
+                <p class="muted">
+                    Assign, submit, verify and track meeting tasks.
+                </p>
+            </div>
+
+            <button
+                id="assignActionBtn"
+                class="primary-btn"
+                onclick="openActionModal()">
+                ＋ Assign Action
+            </button>
+
+        </header>
+
+        <!-- STATUS FILTER -->
+        <div class="filter-row">
+
+            <select id="actionFilter" class="search">
+                <option value="ALL">All Statuses</option>
+                <option value="PENDING">Pending</option>
+                <option value="IN_PROGRESS">In Progress</option>
+                <option value="SUBMITTED">Submitted</option>
+                <option value="COMPLETED">Completed</option>
+                <option value="OVERDUE">Overdue</option>
+            </select>
+
+        </div>
+
+        <!-- ACTION TABLE -->
+        <div class="panel">
+
+            <div class="table-wrap">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>TASK</th>
+                            <th>MEETING</th>
+                            <th>RESPONSIBLE PERSON</th>
+                            <th>DEADLINE</th>
+                            <th>STATUS</th>
+                            <th>VERIFICATION</th>
+                            <th>ACTION</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="actionRows">
+                        <tr>
+                            <td colspan="7">Loading actions...</td>
+                        </tr>
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+        <!-- ASSIGN ACTION MODAL -->
+        <div id="actionModal" class="modal">
+
+            <div class="modal-card">
+
+                <div class="modal-head">
+
+                    <div>
+                        <div class="eyebrow">TASK ASSIGNMENT</div>
+                        <h2>Assign Action Item</h2>
+                    </div>
+
+                    <button
+                        type="button"
+                        class="close"
+                        onclick="closeActionModal()">
+                        ×
+                    </button>
+
+                </div>
+
+                <form id="actionForm" class="form-grid">
+
+                    <div class="field wide">
+                        <label>Meeting</label>
+
+                        <select
+                            name="meetingId"
+                            id="actionMeeting"
+                            required>
+                            <option value="">Select meeting</option>
+                        </select>
+                    </div>
+
+                    <div class="field wide">
+                        <label>Task Description</label>
+
+                        <textarea
+                            name="taskDescription"
+                            rows="3"
+                            required
+                            placeholder="Describe the action to be completed">
+                        </textarea>
+                    </div>
+
+                    <div class="field">
+                        <label>Responsible Person</label>
+
+                        <select
+                            name="assignedTo"
+                            id="assignedTo"
+                            required>
+                            <option value="">Select assignee</option>
+                        </select>
+                    </div>
+
+                    <div class="field">
+                        <label>Deadline</label>
+
+                        <input
+                            name="deadline"
+                            type="date"
+                            required>
+                    </div>
+
+                    <div class="field wide">
+
+                        <button
+                            type="submit"
+                            class="primary-btn full">
+                            Assign Task
+                        </button>
+
+                        <p id="actionMessage" class="error"></p>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+        </div>
+
+        <!-- SUBMIT WORK MODAL -->
+        <div id="submitModal" class="modal">
+
+            <div class="modal-card">
+
+                <div class="modal-head">
+
+                    <div>
+                        <div class="eyebrow">TASK COMPLETION</div>
+                        <h2>Submit Completed Work</h2>
+                    </div>
+
+                    <button
+                        type="button"
+                        class="close"
+                        onclick="closeSubmitModal()">
+                        ×
+                    </button>
+
+                </div>
+
+                <form id="submitWorkForm">
+
+                    <input
+                        type="hidden"
+                        id="submitActionId">
+
+                    <div class="field wide">
+
+                        <label>Work Completion Remarks</label>
+
+                        <textarea
+                            id="completionRemarks"
+                            rows="4"
+                            required
+                            placeholder="Explain the work completed">
+                        </textarea>
+
+                    </div>
+
+                    <div class="field wide">
+
+                        <button
+                            type="submit"
+                            class="primary-btn full">
+                            Submit for Verification
+                        </button>
+
+                        <p id="submitMessage" class="error"></p>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+        </div>
+
+        <!-- VERIFY WORK MODAL -->
+        <div id="verifyModal" class="modal">
+
+            <div class="modal-card">
+
+                <div class="modal-head">
+
+                    <div>
+                        <div class="eyebrow">TASK VERIFICATION</div>
+                        <h2>Verify Submitted Work</h2>
+                    </div>
+
+                    <button
+                        type="button"
+                        class="close"
+                        onclick="closeVerifyModal()">
+                        ×
+                    </button>
+
+                </div>
+
+                <form id="verifyWorkForm">
+
+                    <input
+                        type="hidden"
+                        id="verifyActionId">
+
+                    <div class="field wide">
+
+                        <label>Verification Remarks</label>
+
+                        <textarea
+                            id="verificationRemarks"
+                            rows="4"
+                            placeholder="Enter approval or rejection remarks">
+                        </textarea>
+
+                    </div>
+
+                    <div class="field wide">
+
+                        <button
+                            type="button"
+                            class="primary-btn full"
+                            onclick="verifyTask('APPROVE')">
+                            ✓ Approve Task
+                        </button>
+
+                    </div>
+
+                    <div class="field wide">
+
+                        <button
+                            type="button"
+                            class="secondary-btn full"
+                            onclick="verifyTask('REJECT')">
+                            ✕ Reject Task
+                        </button>
+
+                    </div>
+
+                    <p id="verifyMessage" class="error"></p>
+
+                </form>
+
+            </div>
+
+        </div>
+
+        <!-- FOOTER -->
+        <footer>
+            College Meeting Tracker
+            <span>Built for better coordination</span>
+        </footer>
+
+    </main>
+
+</div>
+
+<script src="/js/app.js"></script>
+
+</body>
+</html>
